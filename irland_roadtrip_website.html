@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irland Roadtrip – Naturroute</title>
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --card: #ffffff;
+      --text: #183028;
+      --muted: #587267;
+      --accent: #2f7d5b;
+      --accent-2: #dfeee6;
+      --line: #d7e4dd;
+      --shadow: 0 8px 28px rgba(18, 48, 33, 0.08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef4ef 0%, #f9fbf9 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(47,125,91,0.12), rgba(83,146,118,0.08));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 850px;
+      margin-bottom: 22px;
+    }
+    .pillrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .card {
+      grid-column: span 12;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.45rem;
+    }
+    .kicker {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+    .route {
+      background: var(--accent-2);
+      border: 1px solid #cde4d8;
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin: 16px 0;
+      font-weight: 600;
+    }
+    .stops, .tips {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0 4px;
+    }
+    .stop, .tip {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 15px;
+      background: #fcfdfc;
+    }
+    .stop strong, .tip strong { display:block; margin-bottom:4px; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .option {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+    }
+    .option h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #edf7f1;
+      color: var(--accent);
+      border: 1px solid #d4eadc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    a.btn {
+      text-decoration: none;
+      background: var(--text);
+      color: white;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    a.btn.alt {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .small {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    ul.clean {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+    footer {
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    @media (max-width: 860px) {
+      .two { grid-template-columns: 1fr; }
+      .hero { padding: 24px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">Irland Roadtrip</div>
+      <h1>Galway → Limerick → Killarney → Mount Juliet → Dublin</h1>
+      <p class="sub">
+        Eine landschaftlich schöne Route mit viel Natur, Atlantik, den Cliffs of Moher, Burren, Kerry und einer starken Abschlussstrecke über Wicklow.
+        Der Plan ist so aufgebaut, dass ihr pro Tag eine <strong>Hauptroute</strong> und zusätzliche <strong>Optionen</strong> habt.
+      </p>
+      <div class="pillrow">
+        <span class="pill">Donnerstag: Leonardo Hotel Galway</span>
+        <span class="pill">Freitag: Absolute Hotel Limerick</span>
+        <span class="pill">Samstag: Killarney</span>
+        <span class="pill">Sonntag: Hunter’s Yard, Mount Juliet Estate</span>
+        <span class="pill">Montag: Dublin</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="kicker">Empfohlene Gesamtlinie</div>
+        <h2>Die schönste Version eurer Reise</h2>
+        <div class="route">Freitag: Galway → Kinvara → Ballyvaughan → Fanore → Doolin → Cliffs of Moher → Ennis → Limerick</div>
+        <div class="route">Samstag: Limerick → Dingle Peninsula → Slea Head Drive → Killarney</div>
+        <div class="route">Sonntag: Killarney National Park / Gap of Dunloe → Hunter’s Yard</div>
+        <div class="route">Montag: Mount Juliet → Sally Gap → Glendalough → Dublin</div>
+        <p class="small">Das ist die Variante mit dem stärksten Mix aus Atlantik, Berglandschaft, Seen, Panoramastraßen und ikonischen Naturstopps.</p>
+      </article>
+
+      <article class="card">
+        <div class="kicker">Tag 1</div>
+        <h2>Freitag – Galway nach Limerick über Burren & Cliffs of Moher</h2>
+        <div class="route">Galway → Kinvara → Ballyvaughan → Fanore (R477) → Doolin → Cliffs of Moher → Lahinch / Ennistymon → Ennis → Limerick</div>
+        <div class="stops">
+          <div class="stop"><strong>1. Kinvara</strong>Kurz ans Wasser, erster entspannter Stopp und schöner Übergang aus Galway heraus.</div>
+          <div class="stop"><strong>2. Ballyvaughan bis Fanore</strong>Hier beginnt die besonders schöne Küstenstraße mit Blick auf Burren und Atlantik.</div>
+          <div class="stop"><strong>3. Doolin</strong>Sehr guter Lunch-Stopp vor den Cliffs.</div>
+          <div class="stop"><strong>4. Cliffs of Moher</strong>Der Hauptstopp des Tages – ideal für 1,5 bis 2,5 Stunden.</div>
+          <div class="stop"><strong>5. Weiterfahrt nach Limerick</strong>Am späten Nachmittag über Ennis zurück Richtung Hotel.</div>
+        </div>
+        <div class="options">
+          <div class="option">
+            <span class="badge">Beste Aussicht</span>
+            <h3>Schöne Küstenroute</h3>
+            <p>Über die R477 via Fanore fahren. Etwas länger, aber landschaftlich klar die schönere Variante.</p>
+          </div>
+          <div class="option">
+            <span class="badge">Weniger Fahrzeit</span>
+            <h3>Schnellere Alternative</h3>
+            <p>Ab Ballyvaughan direkter über Lisdoonvarna zu den Cliffs. Gut, wenn ihr unterwegs länger anhalten möchtet.</p>
+          </div>
+        </div>
+        <div class="tips">
+          <div class="tip"><strong>Mein Tipp:</strong> Früh losfahren und die Cliffs eher vor dem späten Nachmittag erreichen – dann ist der Tag entspannter.</div>
+          <div class="tip"><strong>Ideal für euch, wenn:</strong> ihr am ersten Fahrtag direkt Atlantik, Steilküste und eine ikonische Naturkulisse wollt.</div>
+        </div>
+        <div class="buttons">
+          <a class="btn" target="_blank" href="https://www.google.com/maps/dir/Leonardo+Hotel+Galway/Kinvara/Ballyvaughan/Fanore/Doolin/Cliffs+of+Moher/Absolute+Hotel+Limerick/">In Google Maps öffnen</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker">Tag 2</div>
+        <h2>Samstag – Limerick nach Killarney</h2>
+        <div class="route">Empfohlen: Limerick → Tralee → Dingle → Slea Head Drive → Killarney</div>
+        <div class="options">
+          <div class="option">
+            <span class="badge">Meine Empfehlung</span>
+            <h3>Option A – Dingle & Slea Head</h3>
+            <p>Maximaler Atlantik-Tag. Dramatische Küste, Strände, Westküstengefühl und eine der schönsten Rundfahrten Irlands.</p>
+          </div>
+          <div class="option">
+            <span class="badge">Entspannter</span>
+            <h3>Option B – Früher nach Killarney</h3>
+            <p>Direkter nach Killarney und dort Torc Waterfall, Ladies View und Muckross mitnehmen. Weniger Fahrerei, mehr Ruhe.</p>
+          </div>
+          <div class="option">
+            <span class="badge">Mehr Meer</span>
+            <h3>Option C – Kilkee / Loop Head</h3>
+            <p>Noch einmal Clare-Küste mitnehmen, dann per Fähre nach Kerry. Besonders gut, wenn euch offene Atlantikblicke wichtiger sind als Dingle.</p>
+          </div>
+        </div>
+        <div class="stops">
+          <div class="stop"><strong>Bei Option A einplanen:</strong>Dingle Town, Slea Head, Coumeenoole Beach, Dunquin Harbour.</div>
+          <div class="stop"><strong>Bei Option B einplanen:</strong>Torc Waterfall, Ladies View, Spaziergang im Killarney National Park.</div>
+          <div class="stop"><strong>Bei Option C einplanen:</strong>Kilkee Cliffs, Loop Head, Tarbert-Fähre, danach Killarney.</div>
+        </div>
+        <div class="buttons">
+          <a class="btn" target="_blank" href="https://www.google.com/maps/dir/Absolute+Hotel+Limerick/Dingle/Slea+Head+Drive/Killarney/">Option A in Google Maps</a>
+          <a class="btn alt" target="_blank" href="https://www.google.com/maps/dir/Absolute+Hotel+Limerick/Torc+Waterfall/Ladies+View/Killarney/">Option B in Google Maps</a>
+          <a class="btn alt" target="_blank" href="https://www.google.com/maps/dir/Absolute+Hotel+Limerick/Kilkee/Loop+Head+Lighthouse/Tarbert+Ferry/Killarney/">Option C in Google Maps</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker">Tag 3</div>
+        <h2>Sonntag – Killarney nach Hunter’s Yard, Mount Juliet Estate</h2>
+        <div class="route">Killarney → Naturblock am Morgen → Hunter’s Yard / Mount Juliet Estate</div>
+        <div class="options">
+          <div class="option">
+            <span class="badge">Aktiver Morgen</span>
+            <h3>Gap of Dunloe</h3>
+            <p>Für euch ideal, wenn ihr vor der Weiterfahrt noch einmal wilde Natur, Berge und ein echtes Irland-Gefühl wollt.</p>
+          </div>
+          <div class="option">
+            <span class="badge">Entspannter Morgen</span>
+            <h3>Killarney Scenic Loop</h3>
+            <p>Torc Waterfall, Muckross und Ladies View – eine sehr runde Morgenroute mit wenig Stress.</p>
+          </div>
+        </div>
+        <div class="tips">
+          <div class="tip"><strong>Empfehlung:</strong> Wenn ihr Samstag schon Dingle macht, dann Sonntag eher entspannt und gegen Mittag Richtung Mount Juliet los.</div>
+          <div class="tip"><strong>Fahrgefühl:</strong> Dieser Tag ist am besten, wenn er nicht überladen wird – lieber morgens schön, nachmittags angenehm ankommen.</div>
+        </div>
+        <div class="buttons">
+          <a class="btn" target="_blank" href="https://www.google.com/maps/dir/Killarney/Gap+of+Dunloe/Hunter's+Yard+Mount+Juliet+Estate/">Gap of Dunloe Route</a>
+          <a class="btn alt" target="_blank" href="https://www.google.com/maps/dir/Killarney/Torc+Waterfall/Ladies+View/Hunter's+Yard+Mount+Juliet+Estate/">Killarney Scenic Loop</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker">Tag 4</div>
+        <h2>Montag – Mount Juliet nach Dublin über Wicklow</h2>
+        <div class="route">Hunter’s Yard → Blessington / Roundwood → Sally Gap → Glendalough → Dublin</div>
+        <div class="stops">
+          <div class="stop"><strong>1. Wicklow Mountains</strong>Ein perfekter Abschlusstag, weil die Landschaft noch einmal ganz anders wirkt als an der Westküste.</div>
+          <div class="stop"><strong>2. Sally Gap</strong>Panoramastraße mit offenem Hochland-Feeling und großem Weitblick.</div>
+          <div class="stop"><strong>3. Glendalough</strong>Letzter Naturstopp mit Seen und Spaziergang vor der Ankunft in Dublin.</div>
+        </div>
+        <div class="tips">
+          <div class="tip"><strong>Mein Tipp:</strong> Nicht direkt nach Dublin fahren – Wicklow ist als letzter Naturtag viel zu schön, um ihn auszulassen.</div>
+        </div>
+        <div class="buttons">
+          <a class="btn" target="_blank" href="https://www.google.com/maps/dir/Hunter's+Yard+Mount+Juliet+Estate/Sally+Gap/Glendalough/Dublin/">In Google Maps öffnen</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kicker">Wie ihr das unterwegs nutzt</div>
+        <h2>So funktioniert der Plan am praktischsten</h2>
+        <div class="two">
+          <div class="option">
+            <h3>Variante 1 – Mit App</h3>
+            <p>Speichert die Hotels und Tagesstopps in einer Reise-App und öffnet von dort unterwegs die Karten. Ideal, wenn ihr spontan umplanen wollt.</p>
+            <ul class="clean">
+              <li>Hotels pro Tag anlegen</li>
+              <li>Pro Tag nur 3–5 Hauptstopps setzen</li>
+              <li>Naturstopps als Optionen markieren</li>
+            </ul>
+          </div>
+          <div class="option">
+            <h3>Variante 2 – Diese Website</h3>
+            <p>Diese Seite offline speichern oder als Startdokument nutzen. Von hier aus könnt ihr jeden Tageslink direkt in Google Maps öffnen.</p>
+            <ul class="clean">
+              <li>Sehr übersichtlich</li>
+              <li>Perfekt zum Teilen</li>
+              <li>Einfach auf dem Handy öffnen</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Erstellt als übersichtlicher Reiseplan für euren Irland-Roadtrip. Wenn ihr möchtet, kann die Seite noch mit Uhrzeiten, Restaurants, Parkplätzen und Regen-Alternativen ergänzt werden.
+    </footer>
+  </div>
+</body>
+</html>
